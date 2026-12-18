@@ -1666,7 +1666,7 @@ ${fontLink}
           <span id="resStat3">— tier</span>
         </div>
         <h3 class="cv-result-headline" id="resHeadline">Your role is ready.</h3>
-        <p class="cv-result-sub" id="resSub">Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in 5 to 10 days.</p>
+        <p class="cv-result-sub" id="resSub">Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in 5 to 10 days (8-day median match), and most clients have someone working in 2 to 4 weeks.</p>
         <div class="cv-result-cta-row">
           <button type="button" class="cv-btn cv-btn-primary" id="ctaFindCandidates">
             Find me candidates
@@ -1759,7 +1759,7 @@ ${fontLink}
     <div id="leadModalForm">
       <p class="cv-modal-eyebrow">Find me candidates</p>
       <h2 id="leadModalTitle">Drop your details and we'll match candidates to your JD.</h2>
-      <p>We'll send you a shortlist of vetted, dedicated talent in 5 to 10 days. No commitment.</p>
+      <p>We'll send you a shortlist of vetted, dedicated talent in 5 to 10 days (8-day median match). No commitment.</p>
       <div class="cv-modal-form">
         <input type="text" class="cv-modal-input" id="leadNameInput" placeholder="Your name" autocomplete="name" />
         <input type="email" class="cv-modal-input" id="leadEmailInput" placeholder="you@company.com" autocomplete="email" />
@@ -3244,7 +3244,7 @@ ${fontLink}
       $('resStat2').textContent = 'Shortlist in ' + results.days + ' days';
       $('resStat3').textContent = state.tier + ' tier';
       $('resHeadline').textContent = 'Your ' + (state.roleLabel || 'role') + ' job description is ready.';
-      $('resSub').textContent = 'Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in ' + results.days.replace('-', ' to ') + ' days.';
+      $('resSub').textContent = 'Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in ' + results.days.replace('-', ' to ') + ' days (8-day median match), and most clients have someone working in 2 to 4 weeks.';
 
       // AI status — now lives in the footer (Tyler's feedback: keep hero clean,
       // make AI feel like a finishing touch, not the headline).
