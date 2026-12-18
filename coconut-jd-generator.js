@@ -1565,11 +1565,7 @@ ${fontLink}
           <label class="cv-label" for="qHours">Hours per week</label>
           <select class="cv-select" id="qHours">
             <option value="">Choose...</option>
-            <option>10 hours</option>
-            <option>20 hours</option>
-            <option>30 hours</option>
-            <option>40 hours (full-time)</option>
-            <option>Project-based</option>
+            <option selected>40 hours (full-time)</option>
           </select>
         </div>
         <div>
@@ -1604,7 +1600,6 @@ ${fontLink}
         <label class="cv-label">Where will they work?</label>
         <div class="cv-pills" id="locationTypePills">
           <span class="cv-pill on" data-loc-type="remote">Remote</span>
-          <span class="cv-pill" data-loc-type="in_person">In-person</span>
         </div>
       </div>
       <div class="cv-field" id="locationCityField" hidden>
@@ -1671,7 +1666,7 @@ ${fontLink}
           <span id="resStat3">— tier</span>
         </div>
         <h3 class="cv-result-headline" id="resHeadline">Your role is ready.</h3>
-        <p class="cv-result-sub" id="resSub">Based on your inputs, Coconut typically fills this role in a few days with vetted, dedicated talent.</p>
+        <p class="cv-result-sub" id="resSub">Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in 5 to 10 days.</p>
         <div class="cv-result-cta-row">
           <button type="button" class="cv-btn cv-btn-primary" id="ctaFindCandidates">
             Find me candidates
@@ -1764,7 +1759,7 @@ ${fontLink}
     <div id="leadModalForm">
       <p class="cv-modal-eyebrow">Find me candidates</p>
       <h2 id="leadModalTitle">Drop your details and we'll match candidates to your JD.</h2>
-      <p>We'll send you a shortlist of vetted, dedicated talent within 24 hours. No commitment.</p>
+      <p>We'll send you a shortlist of vetted, dedicated talent in 5 to 10 days. No commitment.</p>
       <div class="cv-modal-form">
         <input type="text" class="cv-modal-input" id="leadNameInput" placeholder="Your name" autocomplete="name" />
         <input type="email" class="cv-modal-input" id="leadEmailInput" placeholder="you@company.com" autocomplete="email" />
@@ -1782,7 +1777,7 @@ ${fontLink}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
       <h2>You're in. We're on it.</h2>
-      <p>We received your job description. Expect a shortlist of matched candidates in your inbox within 24 hours.</p>
+      <p>We received your job description. Expect a shortlist of matched candidates in your inbox in 5 to 10 days.</p>
       <button class="cv-modal-done-btn" id="leadDoneBtn" type="button">Done</button>
     </div>
   </div>
@@ -1858,21 +1853,21 @@ ${fontLink}
   // =========================================================
   var BUCKETS = {
     ea: { label: 'Executive / Admin Support', roles: [
-      { id: 'ea', label: 'Executive Assistant', tier: 'Standard' },
+      { id: 'ea', label: 'Executive Assistant', tier: 'Advanced' },
       { id: 'senior_ea', label: 'Senior EA / EA to the CEO', tier: 'Advanced' },
-      { id: 'general_admin', label: 'General Admin / Administrative Assistant', tier: 'Standard' },
+      { id: 'general_admin', label: 'General Admin / Administrative Assistant', tier: 'Starter' },
       { id: 'chief_of_staff', label: 'Chief of Staff', tier: 'Pro' }
     ]},
     sales: { label: 'Sales', roles: [
-      { id: 'sdr', label: 'Sales Development Representative (SDR)', tier: 'Standard' },
+      { id: 'sdr', label: 'Sales Development Representative (SDR)', tier: 'Advanced' },
       { id: 'bdr', label: 'Business Development Representative (BDR)', tier: 'Advanced' },
-      { id: 'setter', label: 'Appointment Setter / Cold Caller', tier: 'Standard' },
+      { id: 'setter', label: 'Appointment Setter / Cold Caller', tier: 'Starter' },
       { id: 'ae', label: 'Account Executive', tier: 'Advanced' }
     ]},
     marketing: { label: 'Marketing & Content', roles: [
-      { id: 'social', label: 'Social Media Manager', tier: 'Standard' },
+      { id: 'social', label: 'Social Media Manager', tier: 'Advanced' },
       { id: 'marketing', label: 'Marketing Specialist', tier: 'Advanced' },
-      { id: 'content', label: 'Content Writer / Copywriter', tier: 'Standard' },
+      { id: 'content', label: 'Content Writer / Copywriter', tier: 'Starter' },
       { id: 'designer', label: 'Graphic Designer', tier: 'Advanced' },
       { id: 'video', label: 'Video Editor', tier: 'Advanced' },
       { id: 'seo', label: 'SEO Specialist', tier: 'Advanced' }
@@ -1880,19 +1875,19 @@ ${fontLink}
     ops: { label: 'Operations', roles: [
       { id: 'pm', label: 'Project Manager / Coordinator', tier: 'Advanced' },
       { id: 'ops', label: 'Operations Specialist', tier: 'Advanced' },
-      { id: 'data', label: 'Data Entry / Research Specialist', tier: 'Standard' }
+      { id: 'data', label: 'Data Entry / Research Specialist', tier: 'Starter' }
     ]},
     finance: { label: 'Finance / Bookkeeping', roles: [
-      { id: 'bookkeeper', label: 'Bookkeeper', tier: 'Standard' },
-      { id: 'apar', label: 'AP/AR Specialist (Invoice Coder)', tier: 'Standard' },
+      { id: 'bookkeeper', label: 'Bookkeeper', tier: 'Starter' },
+      { id: 'apar', label: 'AP/AR Specialist (Invoice Coder)', tier: 'Starter' },
       { id: 'analyst', label: 'Financial Analyst', tier: 'Pro' }
     ]},
     cs: { label: 'Customer Service', roles: [
-      { id: 'csr', label: 'Customer Service Representative', tier: 'Standard' },
+      { id: 'csr', label: 'Customer Service Representative', tier: 'Starter' },
       { id: 'csm', label: 'Client Success Manager', tier: 'Advanced' }
     ]},
     other: { label: 'Something else', roles: [
-      { id: 'other', label: "I'll describe the role myself", tier: 'Standard' }
+      { id: 'other', label: "I'll describe the role myself", tier: 'Starter' }
     ]}
   };
 
@@ -2012,7 +2007,7 @@ ${fontLink}
     // Section 1
     company: '', industry: '', years: '', position: '',
     // Section 2
-    bucket: '', role: '', roleLabel: '', roleOther: '', tier: 'Standard',
+    bucket: '', role: '', roleLabel: '', roleOther: '', tier: 'Starter',
     subFlavors: new Set(), count: '1', exp: '',
     // Section 3
     checkedResp: new Set(), tasks: '', tools: new Set(), customTools: new Set(),
@@ -2023,7 +2018,7 @@ ${fontLink}
     fitTouched: { software: false, role: false, industry: false, soft: false },
     english: '', nice: '',
     // Section 5
-    hours: '', tzZone: '', tzWindow: '',
+    hours: '40 hours (full-time)', tzZone: '', tzWindow: '',
     // Budget (Section 5)
     budgetMin: 3000, budgetMax: 5000, budgetShow: true,
     // Location (Section 5)
@@ -2187,7 +2182,7 @@ ${fontLink}
     state.role = this.value;
     var opt = this.options[this.selectedIndex];
     state.roleLabel = opt.textContent;
-    state.tier = opt.dataset.tier || 'Standard';
+    state.tier = opt.dataset.tier || 'Starter';
     var otherInput = $('qRoleOther');
     if (state.role === 'other') {
       otherInput.hidden = false;
@@ -3064,12 +3059,10 @@ ${fontLink}
     if (state.exp === 'senior') match -= 3;
     if (state.subFlavors.size >= 3) match -= 2;
     if (state.english === 'Fluent — near-native, client-facing') match -= 2;
-    if (state.hours === '20 hours') match += 2;
     if (state.tzWindow === 'Flexible — overlap a few hours daily') match += 1;
     match = Math.max(80, Math.min(96, match));
 
-    var daysBase = { ea: '2-5', sdr: '2-4', general_admin: '2-5', social: '3-5', marketing: '3-5', csr: '3-5', bookkeeper: '3-6' };
-    var days = daysBase[state.role] || '3-7';
+    var days = '5-10';
 
     return { match: match, days: days };
   }
@@ -3248,10 +3241,10 @@ ${fontLink}
       footer.hidden = false;
       var results = computeResults();
       $('resStat1').textContent = results.match + '% Match';
-      $('resStat2').textContent = 'Candidates in ' + results.days + ' days';
+      $('resStat2').textContent = 'Shortlist in ' + results.days + ' days';
       $('resStat3').textContent = state.tier + ' tier';
       $('resHeadline').textContent = 'Your ' + (state.roleLabel || 'role') + ' job description is ready.';
-      $('resSub').textContent = 'Based on your inputs, Coconut typically fills this role in ' + results.days + ' days with vetted, dedicated talent.';
+      $('resSub').textContent = 'Based on your inputs, Coconut typically sends a shortlist of vetted, dedicated talent in ' + results.days.replace('-', ' to ') + ' days.';
 
       // AI status — now lives in the footer (Tyler's feedback: keep hero clean,
       // make AI feel like a finishing touch, not the headline).
